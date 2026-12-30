@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>隐私政策 / Privacy Policy</title>
+<style>
+  :root {
+    --ink: #1f2933;
+    --muted: #5b6875;
+    --line: #e3e8ee;
+    --brand: #147e88;
+    --brand-soft: #eaf6f7;
+    --bg: #f6f8fa;
+    --card: #ffffff;
+    --warn-bg: #fff7e6;
+    --warn-border: #ffd591;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .topbar {
+    background: var(--brand);
+    color: #fff;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .topbar .brand { font-weight: 700; letter-spacing: .3px; font-size: 16px; }
+  .lang-switch { display: flex; gap: 6px; }
+  .lang-switch button {
+    border: 1px solid rgba(255,255,255,.55);
+    background: transparent;
+    color: #fff;
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .lang-switch button.active { background: #fff; color: var(--brand); font-weight: 600; border-color: #fff; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 64px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 32px 38px;
+    box-shadow: 0 2px 12px rgba(31,41,51,.04);
+  }
+  h1 { margin: 0 0 6px; font-size: 27px; line-height: 1.35; }
+  h2 {
+    margin: 34px 0 12px;
+    font-size: 18px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--brand-soft);
+  }
+  h3 { margin: 20px 0 8px; font-size: 15px; color: var(--brand); }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  a { color: var(--brand); text-decoration: none; border-bottom: 1px solid rgba(20,126,136,.35); }
+  a:hover { border-bottom-color: var(--brand); }
+  code { background: #f2f6f8; border-radius: 4px; padding: 1px 5px; font-size: .92em; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+  .summary {
+    background: var(--brand-soft);
+    border-left: 4px solid var(--brand);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 20px 0 26px;
+  }
+  .summary p:last-child { margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #f2f6f8; font-weight: 600; }
+  .toc { background: #fafbfc; border: 1px solid var(--line); border-radius: 10px; padding: 14px 20px; margin-bottom: 8px; }
+  .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 24px; }
+  .toc li { margin-bottom: 4px; break-inside: avoid; }
+  .placeholder {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-weight: 600;
+    color: #874d00;
+  }
+  .contact { background: #f2f6f8; border-radius: 10px; padding: 16px 20px; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 22px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 640px) {
+    .card { padding: 22px 18px; }
+    .toc ol { columns: 1; }
+    table { font-size: 13px; }
+    h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<!--
+  ============================================================
+  通用隐私政策模板（供 App Store Connect 提审 URL 使用）
+  复用方式：只需修改页面底部 CONFIG 中的字段即可发布，
+    1) owner            开发者 / 公司显示名称（留空则显示中性表述）
+    2) email            隐私联系邮箱（必填，须能正常接收邮件）
+    3) effectiveDateZh  中文生效日期
+    4) effectiveDateEn  英文生效日期
+  正文与具体 App、具体 SDK 解耦，同一 URL 可供同一开发者名下
+  多个应用复用；若某应用额外集成敏感数据采集功能，请补充对应条款。
+  发布前请确认托管地址可通过公网 HTTPS 访问。
+  ============================================================
+-->
+<div class="topbar">
+  <div class="brand" data-field="owner-brand">Privacy Policy</div>
+  <div class="lang-switch">
+    <button type="button" id="btn-zh" class="active" onclick="setLang('zh')">中文</button>
+    <button type="button" id="btn-en" onclick="setLang('en')">English</button>
+  </div>
+</div>
+
+<div class="wrap">
+<div class="card">
+
+<!-- ==================== 中文版 ==================== -->
+<div id="lang-zh" lang="zh-CN">
+  <h1>隐私政策</h1>
+  <div class="meta">生效日期：<span data-field="date">【请填写生效日期】</span> ｜ 版本：v1.0</div>
+
+  <div class="summary">
+    <p><strong>简要说明：</strong>本隐私政策说明我们（<span data-field="owner">开发者</span>，以下称「我们」）在您使用我们发布的移动应用（以下称「本应用」）时如何处理信息。本应用本身不要求注册账号；您的游戏进度与设置主要保存在设备本地。应用可能集成第三方广告、分析或诊断服务，这些服务会按各自的隐私规则处理设备与广告相关数据。您可通过系统隐私设置与授权弹窗控制相关权限。</p>
+  </div>
+
+  <div class="toc">
+    <ol>
+      <li><a href="#zh-s1">适用范围</a></li>
+      <li><a href="#zh-s2">我们收集哪些信息</a></li>
+      <li><a href="#zh-s3">信息的使用目的</a></li>
+      <li><a href="#zh-s4">第三方共享与披露</a></li>
+      <li><a href="#zh-s5">您的隐私权利与选择</a></li>
+      <li><a href="#zh-s6">数据存储、保留与安全</a></li>
+      <li><a href="#zh-s7">儿童隐私</a></li>
+      <li><a href="#zh-s8">虚拟物品与付费说明</a></li>
+      <li><a href="#zh-s9">政策更新</a></li>
+      <li><a href="#zh-s10">联系我们</a></li>
+    </ol>
+  </div>
+
+  <h2 id="zh-s1">1. 适用范围</h2>
+  <p>本隐私政策适用于由 <span data-field="owner">开发者</span> 发布、并在应用商店或应用内明确引用本政策的移动应用（以下称「本应用」）。无论您使用哪一款引用本政策的应用，本政策均适用；各应用的具体功能与集成的第三方服务可能有所不同。使用本应用即表示您已阅读并理解本政策。</p>
+
+  <h2 id="zh-s2">2. 我们收集哪些信息</h2>
+
+  <h3>2.1 保存在您设备本地的信息</h3>
+  <p>为了让应用正常运行并支持中断后继续，我们会在设备本地保存应用运行所需的数据，例如游戏进度、成就与设置、本地缓存及诊断快照，并通过系统标准的本地存储机制（如 <code>UserDefaults</code>、<code>SharedPreferences</code>、本地数据库与文件）访问必要的运行时信息（如系统启动时间、磁盘空间、文件时间戳等）。此类数据仅保存在您的设备上，除非您主动分享或同步，否则不会上传至我们的服务器。</p>
+
+  <h3>2.2 由第三方服务收集的信息</h3>
+  <p>为支持广告展示、广告效果衡量、崩溃诊断或产品改进，本应用可能集成第三方服务提供商（例如广告聚合与投放平台、分析或云服务提供商）。这些服务在运行时可能自动收集并处理以下类型的信息：</p>
+  <table>
+    <thead>
+      <tr><th>类别</th><th>具体示例</th><th>常见用途</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>设备与技术信息</td><td>设备制造商、型号、操作系统版本、屏幕尺寸与方向、语言与时区、国家/地区、运营商、网络连接类型、电池与存储状态、系统启动时间</td><td>功能适配、广告加载与兼容性判断</td></tr>
+      <tr><td>网络与标识信息</td><td>IP 地址、HTTP 请求头与 User-Agent、广告标识符（如 iOS IDFA，须经您授权）、供应商标识符（如 IDFV）、应用设置 ID、设备或安装标识</td><td>广告投放、归因、频次控制与反作弊</td></tr>
+      <tr><td>粗略位置</td><td>依据 IP 地址推断的国家、城市或大致区域</td><td>内容分发与区域合规；不代表精确 GPS 定位</td></tr>
+      <tr><td>使用与互动数据</td><td>应用启动与会话信息、功能使用与页面浏览、广告请求/填充/展示/点击/完成情况、错误码与耗时、崩溃与性能日志</td><td>服务运行、奖励校验、效果衡量与故障排查</td></tr>
+      <tr><td>偏好与授权状态</td><td>广告与跟踪偏好、隐私授权与同意状态</td><td>遵循您的选择与当地法规要求</td></tr>
+    </tbody>
+  </table>
+  <p>具体收集范围取决于本应用实际集成的服务、您设备的隐私设置、系统授权以及所在地区的适用法律。如某项第三方服务有独立隐私政策，我们会在应用内或相关页面提供其链接供您查阅。</p>
+
+  <h3>2.3 系统权限</h3>
+  <p>本应用仅在实现特定功能所必需时会请求系统权限（例如通知、相机、麦克风、照片或位置等），并在请求前说明用途。您可在设备系统设置中随时撤回已授予的权限，撤回不影响已发生的合法处理；部分功能在权限被关闭后可能无法使用。</p>
+
+  <h3>2.4 我们不主动收集的信息</h3>
+  <p>我们不会主动要求您提供姓名、电子邮箱、电话号码、通讯录、身份证件或支付与银行卡信息，也不要求您注册或登录账户。若未来某应用提供需要账户或支付的功能，我们会在收集前另行告知并更新相应条款。</p>
+
+  <h2 id="zh-s3">3. 信息的使用目的</h2>
+  <ul>
+    <li>提供、运行与维护本应用，保存和恢复本地进度，发放应用内虚拟奖励；</li>
+    <li>在您主动选择观看广告时加载并展示广告，并按实际展示或完成结果进行奖励校验；</li>
+    <li>衡量广告与产品效果、进行反作弊、排查崩溃与性能问题，保障服务安全稳定；</li>
+    <li>履行法律法规要求、响应您的权利请求，或在必要时保护我们、用户及公众的合法权益。</li>
+  </ul>
+  <p>我们不会将信息用于与上述目的无关的场景，也不会出售您的个人信息。</p>
+
+  <h2 id="zh-s4">4. 第三方共享与披露</h2>
+  <ul>
+    <li><strong>服务提供商：</strong>广告平台、分析与技术服务方会为提供约定服务之目的接收并处理第 2.2 节所列信息；其具体名单可能随业务配置与广告竞价动态变化，并按各自隐私政策处理数据。</li>
+    <li><strong>法律要求：</strong>在法律法规要求、司法或行政程序需要，或为保护合法权益所必需时，我们可能依法披露相关信息。</li>
+    <li><strong>业务变更：</strong>若发生合并、收购或资产转让，相关信息可能随业务一并转移；我们会在适用情况下提前通知您。</li>
+  </ul>
+  <p>除上述情形外，我们不会向其他第三方共享可识别您身份的信息。</p>
+
+  <h2 id="zh-s5">5. 您的隐私权利与选择</h2>
+  <ul>
+    <li><strong>控制跨应用跟踪（iOS）：</strong>在 iOS 14.5 及以上系统，如应用请求跟踪权限，系统会弹出「App Tracking Transparency」提示。选择「不允许」后，您仍可正常使用应用与观看激励广告，但广告可能不再基于跨应用活动进行个性化推荐。您可随时在 iPhone「设置 → 隐私与安全性 → 跟踪」中更改授权。</li>
+    <li><strong>限制个性化广告：</strong>可在「设置 → 隐私与安全性 → Apple 广告」中关闭个性化广告，或在系统跟踪设置中管理各应用的跟踪权限；也可使用行业选择退出平台（如 <a href="https://optout.networkadvertising.org/" target="_blank" rel="noopener">NAI</a>、<a href="https://optout.aboutads.info/" target="_blank" rel="noopener">DAA</a>）限制基于兴趣的广告。</li>
+    <li><strong>管理或删除第三方广告数据：</strong>部分广告服务商提供隐私管理应用或数据访问/删除申请入口；如需协助定位相关入口，可通过下方邮箱联系我们。</li>
+    <li><strong>删除本地数据：</strong>卸载本应用即可清除保存在设备上的全部本地进度与设置。卸载后本地数据无法恢复。</li>
+    <li><strong>地区性权利：</strong>如果您位于适用 GDPR、CCPA/CPRA 或其他数据保护法规的地区，您可能享有访问、更正、删除、限制处理、反对处理或撤回同意等权利。如需行使，请通过下方联系方式与我们联系。</li>
+  </ul>
+
+  <h2 id="zh-s6">6. 数据存储、保留与安全</h2>
+  <p>本地数据保留在您的设备上，直至您删除应用或主动清除应用数据。第三方服务提供商依据其自身隐私政策处理并保留数据，通常仅为实现约定目的所必需的期限，并在法定保存义务、争议解决或协议执行所需时适当延长。我们采取合理的技术与管理措施保护所接触的信息，但互联网传输与数据存储无法保证绝对安全；请妥善保管您的设备与系统安全。</p>
+
+  <h2 id="zh-s7">7. 儿童隐私</h2>
+  <p>我们的应用面向一般受众，并非专为 13 岁以下儿童（在适用更高数字同意年龄的地区，如欧盟/英国，为 16 岁以下）设计，我们不会明知而收集该年龄段儿童的个人信息。若您是家长或监护人，发现孩子向我们提供了个人信息，请通过下方联系方式告知我们，我们将及时核查并删除。部分第三方广告服务亦禁止用于面向儿童的应用或处理儿童数据。</p>
+
+  <h2 id="zh-s8">8. 虚拟物品与付费说明</h2>
+  <p>应用中的虚拟货币、道具与奖励仅用于应用内娱乐与玩法展示，<strong>不具备真实货币价值，不支持兑换、转账或提现</strong>。如某一应用版本提供应用内购买或订阅，相关交易将依 Apple 的支付流程完成并由 Apple 处理支付信息，我们不会收集您的银行卡或支付凭据。</p>
+
+  <h2 id="zh-s9">9. 政策更新</h2>
+  <p>我们可能因功能调整、合作方变化或法律法规更新而修订本隐私政策。修订后的版本会标注新的生效日期并发布在本页面；如涉及重大变更，我们将通过在应用内提示等方式通知您。请定期查阅本页面以了解最新条款。</p>
+
+  <h2 id="zh-s10">10. 联系我们</h2>
+  <div class="contact">
+    <p><strong>开发者 / 数据控制者：</strong><span data-field="owner">开发者（详见应用商店页面信息）</span></p>
+    <p><strong>隐私联系邮箱：</strong><span data-field="email" class="placeholder">【请填写可正常接收邮件的联系邮箱】</span></p>
+    <p>如您对本政策或我们的数据处理有任何疑问、投诉或权利请求，请通过上述邮箱与我们联系，我们将在合理期限内回复。</p>
+  </div>
+</div>
+
+<!-- ==================== English version ==================== -->
+<div id="lang-en" lang="en" hidden>
+  <h1>Privacy Policy</h1>
+  <div class="meta">Effective Date: <span data-field="date">【Please insert the effective date】</span> ｜ Version: v1.0</div>
+
+  <div class="summary">
+    <p><strong>In short:</strong> This Privacy Policy explains how we (<span data-field="owner">the developer</span>, "we", "us") handle information when you use our mobile applications ("the App"). Our apps do not require account registration; progress and settings are primarily stored locally on your device. We may integrate third-party advertising, analytics or diagnostic services that process device and advertising data under their own privacy terms. You can control relevant permissions through system privacy settings and consent prompts.</p>
+  </div>
+
+  <div class="toc">
+    <ol>
+      <li><a href="#en-s1">Scope</a></li>
+      <li><a href="#en-s2">Information We Collect</a></li>
+      <li><a href="#en-s3">How We Use Information</a></li>
+      <li><a href="#en-s4">Sharing and Disclosure</a></li>
+      <li><a href="#en-s5">Your Privacy Choices</a></li>
+      <li><a href="#en-s6">Storage, Retention and Security</a></li>
+      <li><a href="#en-s7">Children's Privacy</a></li>
+      <li><a href="#en-s8">Virtual Items and Purchases</a></li>
+      <li><a href="#en-s9">Changes to This Policy</a></li>
+      <li><a href="#en-s10">Contact Us</a></li>
+    </ol>
+  </div>
+
+  <h2 id="en-s1">1. Scope</h2>
+  <p>This Privacy Policy applies to the mobile applications published by <span data-field="owner">the developer</span> that reference this policy in their app store listing or within the app ("the App"). It applies across all such applications, while the specific features and third-party services integrated may vary from app to app. By using the App, you acknowledge that you have read and understood this policy.</p>
+
+  <h2 id="en-s2">2. Information We Collect</h2>
+
+  <h3>2.1 Information stored on your device</h3>
+  <p>To run the App and let you resume where you left off, we store data required for operation on your device, such as game progress, achievements and settings, local caches and diagnostic snapshots, using standard local storage mechanisms (such as <code>UserDefaults</code>, <code>SharedPreferences</code>, local databases and files) and accessing necessary runtime information (such as system boot time, disk space and file timestamps). This data remains on your device and is not uploaded to our servers unless you actively share or sync it.</p>
+
+  <h3>2.2 Information collected by third-party services</h3>
+  <p>To support advertising, ad measurement, crash diagnostics or product improvement, the App may integrate third-party service providers (such as ad mediation and delivery platforms, analytics or cloud providers). During operation, these services may automatically collect and process the following categories of information:</p>
+  <table>
+    <thead>
+      <tr><th>Category</th><th>Examples</th><th>Typical purposes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Device and technical data</td><td>Device make, model, OS version, screen size and orientation, language and time zone, country/region, carrier, network connection type, battery and storage status, system boot time</td><td>Feature compatibility, ad loading and rendering</td></tr>
+      <tr><td>Network and identifiers</td><td>IP address, HTTP headers and User-Agent, advertising identifier (e.g. iOS IDFA, subject to authorization), vendor identifier (e.g. IDFV), app set ID, device or installation identifiers</td><td>Ad delivery, attribution, frequency capping and fraud prevention</td></tr>
+      <tr><td>Approximate location</td><td>Country, city or general region inferred from IP address</td><td>Content delivery and regional compliance; not precise GPS location</td></tr>
+      <tr><td>Usage and interaction data</td><td>App launches and sessions, feature usage and screen views, ad request/fill/impression/click/completion events, error codes and latency, crash and performance logs</td><td>Service operation, reward validation, measurement and troubleshooting</td></tr>
+      <tr><td>Preferences and consent state</td><td>Advertising and tracking preferences, privacy authorizations and consent status</td><td>Honoring your choices and local legal requirements</td></tr>
+    </tbody>
+  </table>
+  <p>The exact data collected depends on the services actually integrated in a given app, your device privacy settings, permissions granted, and applicable local law. Where a third-party service maintains its own privacy policy, we provide a link to it in the app or on a related page.</p>
+
+  <h3>2.3 System permissions</h3>
+  <p>The App requests system permissions (such as notifications, camera, microphone, photos or location) only when necessary for a specific feature, and explains the purpose before requesting. You may withdraw granted permissions at any time in your device settings; withdrawal does not affect prior lawful processing, though some features may stop working without the permission.</p>
+
+  <h3>2.4 Information we do not actively collect</h3>
+  <p>We do not ask for your name, email address, phone number, contacts, government ID, or payment and bank card details, and we do not require account registration or sign-in. If a future app version introduces account or payment features, we will notify you before collecting such information and update this policy accordingly.</p>
+
+  <h2 id="en-s3">3. How We Use Information</h2>
+  <ul>
+    <li>To provide, operate and maintain the App, save and restore local progress, and grant in-app virtual rewards;</li>
+    <li>To load and display ads when you choose to watch a rewarded ad, and to validate rewards based on actual ad completion;</li>
+    <li>To measure advertising and product performance, prevent fraud, diagnose crashes and performance issues, and keep the service secure and reliable;</li>
+    <li>To comply with legal obligations, respond to rights requests, and protect our rights, our users, or the public where necessary.</li>
+  </ul>
+  <p>We do not use information for purposes unrelated to those described above, and we do not sell your personal information.</p>
+
+  <h2 id="en-s4">4. Sharing and Disclosure</h2>
+  <ul>
+    <li><strong>Service providers:</strong> Advertising platforms, analytics and technical providers receive and process the information described in Section 2.2 to deliver their contracted services. Their specific roster may change dynamically with configuration and ad bidding, and each provider processes data under its own privacy policy.</li>
+    <li><strong>Legal requirements:</strong> We may disclose information where required by law, for legal or administrative proceedings, or where necessary to protect our rights, our users, or the public.</li>
+    <li><strong>Business transfers:</strong> In the event of a merger, acquisition or asset transfer, relevant information may be transferred as part of that transaction, with notice where required by law.</li>
+  </ul>
+  <p>Otherwise, we do not share information that identifies you with other third parties.</p>
+
+  <h2 id="en-s5">5. Your Privacy Choices</h2>
+  <ul>
+    <li><strong>Control cross-app tracking (iOS):</strong> On iOS 14.5 and later, where the App requests tracking permission, the system displays an App Tracking Transparency prompt. If you choose "Ask App Not to Track", you can still use the App and watch rewarded ads, though ads may no longer be personalized based on cross-app activity. You can change this at any time in iPhone <em>Settings → Privacy &amp; Security → Tracking</em>.</li>
+    <li><strong>Limit personalized ads:</strong> Use <em>Settings → Privacy &amp; Security → Apple Advertising</em> to turn off personalized ads, manage per-app tracking permissions under <em>Tracking</em>, or opt out of interest-based advertising through <a href="https://optout.networkadvertising.org/" target="_blank" rel="noopener">NAI</a> and <a href="https://optout.aboutads.info/" target="_blank" rel="noopener">DAA</a>.</li>
+    <li><strong>Manage or delete third-party ad data:</strong> Some advertising providers offer privacy management apps or data access/deletion request portals. Contact us at the email below if you need help locating the relevant channels.</li>
+    <li><strong>Delete local data:</strong> Uninstalling the App removes all local progress and settings stored on your device. Local data cannot be recovered after uninstallation.</li>
+    <li><strong>Regional rights:</strong> Depending on where you live (including under GDPR, CCPA/CPRA or similar laws), you may have rights to access, correct, delete, restrict or object to processing, or withdraw consent. Contact us using the details below to exercise these rights.</li>
+  </ul>
+
+  <h2 id="en-s6">6. Storage, Retention and Security</h2>
+  <p>Local data remains on your device until you delete the App or clear its data. Third-party service providers retain data in accordance with their own privacy policies, generally for no longer than necessary to fulfill the contracted purposes, with extensions where required for legal obligations, dispute resolution or agreement enforcement. We use reasonable technical and organizational safeguards, but no method of electronic transmission or storage is completely secure; please keep your device and operating system secure.</p>
+
+  <h2 id="en-s7">7. Children's Privacy</h2>
+  <p>Our apps are intended for a general audience and are not directed to children under 13 (or under 16 in jurisdictions with a higher digital consent age, such as the EU/UK). We do not knowingly collect personal information from children in these age groups. If you are a parent or guardian and believe your child has provided personal information, please contact us so we can promptly review and delete it. Some third-party advertising services also prohibit use in apps directed to children or processing of children's data.</p>
+
+  <h2 id="en-s8">8. Virtual Items and Purchases</h2>
+  <p>Virtual currencies, items and rewards in the App are purely for in-app entertainment and gameplay. They <strong>have no real-world monetary value and cannot be redeemed, transferred or withdrawn</strong>. If a version of the App offers in-app purchases or subscriptions, such transactions are processed through Apple's payment flow and Apple handles the payment information; we do not collect your card or payment credentials.</p>
+
+  <h2 id="en-s9">9. Changes to This Policy</h2>
+  <p>We may update this Privacy Policy to reflect changes in features, partners or legal requirements. The revised version will carry a new effective date and be posted on this page; for material changes we will provide notice within the App. Please review this page periodically.</p>
+
+  <h2 id="en-s10">10. Contact Us</h2>
+  <div class="contact">
+    <p><strong>Developer / Data Controller:</strong> <span data-field="owner">the developer (see the app store listing)</span></p>
+    <p><strong>Privacy contact email:</strong> <span data-field="email" class="placeholder">【Please insert an active contact email address】</span></p>
+    <p>If you have any questions, complaints or rights requests regarding this policy or our data practices, please contact us at the email above; we will respond within a reasonable period.</p>
+  </div>
+</div>
+
+</div>
+<footer>Privacy Policy</footer>
+</div>
+
+<script>
+  /* ================= 复用配置区：新 App / 新账号只需改这里 ================= */
+  var CONFIG = {
+    owner: "yibing qing",                     // 开发者 / 公司名称，例如 "KYGame"；留空则显示中性表述
+    email: "15302393090@163.com",                     // 隐私联系邮箱，必填，例如 "privacy@yourdomain.com"
+    effectiveDateZh: "2026 年 12 月 30 日",
+    effectiveDateEn: "December 30, 2026"
+  };
+  /* ==================================================================== */
+
+  (function applyConfig() {
+    var ownerZh = CONFIG.owner || "开发者（详见应用商店页面信息）";
+    var ownerEn = CONFIG.owner || "the developer (see the app store listing)";
+    var emailEl = document.querySelectorAll('[data-field="email"]');
+    for (var i = 0; i < emailEl.length; i++) {
+      emailEl[i].textContent = CONFIG.email || (i === 0 ? "【请填写可正常接收邮件的联系邮箱】" : "【Please insert an active contact email address】");
+      if (CONFIG.email) emailEl[i].className = "";
+    }
+    var ownerEl = document.querySelectorAll('[data-field="owner"]');
+    for (var j = 0; j < ownerEl.length; j++) {
+      ownerEl[j].textContent = ownerEl[j].closest('[lang="en"]') ? ownerEn : ownerZh;
+    }
+    var brandEl = document.querySelectorAll('[data-field="owner-brand"]');
+    for (var k = 0; k < brandEl.length; k++) {
+      brandEl[k].textContent = CONFIG.owner || "Privacy Policy";
+    }
+    var dateEl = document.querySelectorAll('[data-field="date"]');
+    for (var m = 0; m < dateEl.length; m++) {
+      dateEl[m].textContent = dateEl[m].closest('[lang="en"]') ? CONFIG.effectiveDateEn : CONFIG.effectiveDateZh;
+    }
+  })();
+
+  function setLang(lang) {
+    var zh = document.getElementById('lang-zh');
+    var en = document.getElementById('lang-en');
+    var bz = document.getElementById('btn-zh');
+    var be = document.getElementById('btn-en');
+    if (lang === 'en') {
+      zh.hidden = true; en.hidden = false;
+      bz.classList.remove('active'); be.classList.add('active');
+      document.documentElement.lang = 'en';
+      document.title = 'Privacy Policy';
+    } else {
+      en.hidden = true; zh.hidden = false;
+      be.classList.remove('active'); bz.classList.add('active');
+      document.documentElement.lang = 'zh-CN';
+      document.title = '隐私政策 / Privacy Policy';
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
