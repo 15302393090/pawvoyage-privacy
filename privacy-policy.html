@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>隐私政策 / Privacy Policy</title>
+<title>Privacy Policy</title>
 <style>
   :root {
     --ink: #1f2933;
@@ -123,8 +123,8 @@
 <div class="topbar">
   <div class="brand" data-field="owner-brand">Privacy Policy</div>
   <div class="lang-switch">
-    <button type="button" id="btn-zh" class="active" onclick="setLang('zh')">中文</button>
-    <button type="button" id="btn-en" onclick="setLang('en')">English</button>
+    <button type="button" id="btn-zh" onclick="setLang('zh')">中文</button>
+    <button type="button" id="btn-en" class="active" onclick="setLang('en')">English</button>
   </div>
 </div>
 
@@ -132,7 +132,7 @@
 <div class="card">
 
 <!-- ==================== 中文版 ==================== -->
-<div id="lang-zh" lang="zh-CN">
+<div id="lang-zh" lang="zh-CN" hidden>
   <h1>隐私政策</h1>
   <div class="meta">生效日期：<span data-field="date">【请填写生效日期】</span> ｜ 版本：v1.0</div>
 
@@ -232,7 +232,7 @@
 </div>
 
 <!-- ==================== English version ==================== -->
-<div id="lang-en" lang="en" hidden>
+<div id="lang-en" lang="en">
   <h1>Privacy Policy</h1>
   <div class="meta">Effective Date: <span data-field="date">【Please insert the effective date】</span> ｜ Version: v1.0</div>
 
